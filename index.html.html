@@ -1,0 +1,327 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teknik & Instrumen Evaluasi Hasil Belajar Afektif</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Palette: Emerald Green & Earthy Gold */
+      --primary: #1e4d40;       /* Deep Green */
+      --secondary: #2d6a4f;     /* Medium Green */
+      --accent: #c9a36b;        /* Gold */
+      --bg-light: #fdfcf9;      /* Warm white */
+      --text-main: #2d3436;
+      --text-muted: #57606f;
+      --card-bg: #ffffff;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Progress Steps */
+    .top-nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 30px 20px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd;
+      transition: 0.3s;
+    }
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.4);
+      box-shadow: 0 0 10px rgba(201,163,107,0.5);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 25px 80px;
+    }
+
+    /* --- PAGE 1: HERO (PROPOSIONAL) --- */
+    .hero-wrapper {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      background: var(--card-bg);
+      padding: 50px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #f1ede4;
+    }
+
+    .hero-text { flex: 1.2; }
+    .hero-cards { flex: 0.8; display: flex; flex-direction: column; gap: 15px; }
+
+    .hero-text h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 20px;
+      line-height: 1.2;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 30px;
+      text-align: justify;
+    }
+
+    .goal-item {
+      background: #f8f9f8;
+      padding: 18px;
+      border-radius: 12px;
+      border-left: 5px solid var(--accent);
+      transition: 0.3s;
+    }
+    .goal-item:hover { background: #f1f3f1; transform: translateX(5px); }
+    .goal-item h4 { margin: 0 0 5px; color: var(--secondary); font-size: 14px; text-transform: uppercase; }
+    .goal-item p { margin: 0; font-size: 14px; font-weight: 600; color: var(--primary); }
+
+    .btn {
+      padding: 14px 30px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+    .btn-main {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-main:hover { background: var(--secondary); transform: translateY(-2px); }
+
+    /* --- PAGE 2: MATERI (TEKS ASLI) --- */
+    .acc-container { margin-top: 30px; }
+    .acc-card {
+      background: white;
+      margin-bottom: 15px;
+      border-radius: 14px;
+      border: 1px solid #eee;
+      overflow: hidden;
+    }
+    .acc-header {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: white;
+      transition: 0.2s;
+    }
+    .acc-header:hover { background: #fcfbf9; }
+    .acc-header h3 { margin: 0; font-size: 17px; color: var(--primary); display: flex; align-items: center; gap: 15px; }
+    .num-circle {
+      width: 32px; height: 32px; background: var(--accent); color: white; 
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .acc-content {
+      padding: 0 25px 25px 72px;
+      display: none;
+      color: var(--text-main);
+      white-space: pre-line; /* Menjaga format spasi/baris teks asli */
+    }
+    .acc-card.active .acc-content { display: block; }
+    .acc-card.active .acc-header { background: #fcfbf9; border-bottom: 1px solid #eee; }
+
+    /* --- PAGE 3: EVALUASI --- */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .eval-card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid #eee;
+      transition: 0.3s;
+    }
+    .eval-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+    @media (max-width: 800px) {
+      .hero-wrapper { flex-direction: column; padding: 30px; }
+      .eval-grid { grid-template-columns: 1fr; }
+      .acc-content { padding: 0 20px 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div id="d1" class="dot active"></div>
+    <div id="d2" class="dot"></div>
+    <div id="d3" class="dot"></div>
+  </nav>
+
+  <main>
+    <section id="page-1">
+      <div class="hero-wrapper">
+        <div class="hero-text">
+          <h1>Teknik dan Instrumen Evaluasi Hasil Belajar Afektif</h1>
+          <p>
+            Instrumen penelitian merupakan perangkat yang digunakan untuk mengumpulkan data terkait variabel yang diteliti. Dalam bidang pendidikan, instrumen berfungsi untuk mengukur prestasi belajar, faktor-faktor yang memengaruhi hasil belajar, perkembangan peserta didik, serta efektivitas proses dan program pembelajaran. 
+            <br><br>
+            Pada ranah afektif, instrumen digunakan untuk mengukur sikap, minat, motivasi, nilai, dan karakter yang tercermin dalam perilaku peserta didik selama kegiatan belajar berlangsung.
+          </p>
+          <button class="btn btn-main" onclick="nav(2)">Mulai Belajar Materi</button>
+        </div>
+
+        <div class="hero-cards">
+          <div class="goal-item">
+            <h4>Tujuan 1</h4>
+            <p>Mahasiswa mampu menjelaskan pengertian penilaian afektif.</p>
+          </div>
+          <div class="goal-item">
+            <h4>Tujuan 2</h4>
+            <p>Mahasiswa mampu menjelaskan langkah-langkah penyusunan afektif.</p>
+          </div>
+          <div class="goal-item">
+            <h4>Tujuan 3</h4>
+            <p>Mendesain instrumen sederhana untuk mengukur aspek afektif.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-2" style="display:none;">
+      <button class="btn" style="background:#eee; margin-bottom:20px;" onclick="nav(1)">← Kembali</button>
+      <h2 style="color:var(--primary); margin-bottom:30px;">Materi Lengkap</h2>
+
+      <div class="acc-container">
+        <div class="acc-card" id="c1">
+          <div class="acc-header" onclick="toggle(1)">
+            <h3><div class="num-circle">1</div> Pengertian Evaluasi Afektif</h3>
+            <span>▼</span>
+          </div>
+          <div class="acc-content">
+<strong>Pengertian:</strong> Ranah afektif adalah ranah yang berkaitan dengan sikap dan nilai. Sikap adalah salah satu istilah bidang psikologi yang berhubungan dengan persepsi dan tingkah laku. Attitude atau sikap adalah suatu cara bereaksi terhadap suatu perangsang atau situasi yang dihadapi. 
+
+Direktorat Jenderal Guru dan Tenaga Kependidikan Kementerian Pendidikan dan Kebudayaan (2018: 6-12) mengutip pendapat Kartwohl & Bloom bahwa selain kognitif, terdapat ranah afektif yang berhubungan dengan sikap, nilai, perasaan, emosi, dan derajat penerimaan atau penolakan suatu objek dalam kegiatan pembelajaran. 
+
+<strong>Ranah Afektif terdiri dari 5 tingkatan:</strong>
+Ranah afektif terdiri atas lima tingkatan, yaitu Penerimaan (Receiving) yang mencakup kepekaan dalam memperhatikan dan menerima rangsangan, Tanggapan (Responding) yang terlihat melalui partisipasi aktif seperti mengerjakan tugas atau berdiskusi, Penilaian (Valuing) yang tercermin dari kemampuan memberikan nilai atau penghargaan terhadap suatu kegiatan, Organisasi (Organization) yang melibatkan pengintegrasian nilai ke dalam sistem nilai pribadi, serta Pengamalan (Characterization) yang menunjukkan internalisasi nilai secara menyeluruh dalam pola perilaku, misalnya bekerja sama secara konsisten dan objektif.
+          </div>
+        </div>
+
+        <div class="acc-card" id="c2">
+          <div class="acc-header" onclick="toggle(2)">
+            <h3><div class="num-circle">2</div> Langkah-langkah Penyusunan</h3>
+            <span>▼</span>
+          </div>
+          <div class="acc-content">
+Pertama, menentukan spesifikasi instrumen berupa tujuan dan kisi-kisi. Kedua, menulis instrumen berdasarkan definisi konseptual dan operasional, misalnya melalui kuesioner sikap. Ketiga, memilih skala pengukuran seperti Skala Likert, Thurstone, atau Beda Semantik. Keempat, menetapkan sistem penskoran sesuai jenis skala. Kelima, menelaah instrumen untuk memastikan kesesuaian indikator, kejelasan bahasa, dan bebas bias. Keenam, merakit instrumen dengan format yang rapi dan mudah dibaca. Ketujuh, melakukan uji coba pada sampel yang sesuai. Kedelapan, menganalisis hasil uji coba untuk melihat variasi jawaban, daya beda, dan reliabilitas. Kesembilan, memperbaiki butir yang kurang baik berdasarkan hasil analisis. Kesepuluh, melaksanakan pengukuran dengan memperhatikan waktu, kondisi ruang, dan tata cara pengisian. Kesebelas, menafsirkan hasil pengukuran menggunakan kriteria yang sesuai dengan skala dan jumlah butir instrumen.
+          </div>
+        </div>
+
+        <div class="acc-card" id="c3">
+          <div class="acc-header" onclick="toggle(3)">
+            <h3><div class="num-circle">3</div> Teknik & Instrumen Pengukuran</h3>
+            <span>▼</span>
+          </div>
+          <div class="acc-content">
+Sikap terdiri dari tiga komponen:
+a. Kognisi : pengetahuan tentang objek.
+b. Afeksi : perasaan terhadap objek.
+c. Konasi : kecenderungan bertindak.
+
+Teknik & Instrumen Pengukuran Ranah Afektif:
+1. Skala Minat dan Sikap
+2. Skala Likert (Teknik yang paling umum digunakan)
+3. Observasi (Mengamati perilaku sistematis)
+4. Anecdotal Record (Catatan kejadian penting)
+5. Kuesioner (Daftar pertanyaan tertulis)
+          </div>
+        </div>
+        
+        <div class="acc-card" id="c4">
+            <div class="acc-header" onclick="toggle(4)">
+              <h3><div class="num-circle">4</div> Teknik dan Instrumen Penilaian Sikap</h3>
+              <span>▼</span>
+            </div>
+            <div class="acc-content">
+Penilaian sikap adalah proses untuk menilai kecenderungan perilaku peserta didik sebagai hasil pendidikan, baik di dalam maupun di luar kelas, meliputi aspek sikap spiritual (KI-1) dan sikap sosial (KI-2).
+
+<strong>A. Observasi</strong>
+Mencatat perilaku sangat baik atau kurang baik selama satu semester.
+<strong>B. Penilaian Diri</strong>
+Meminta peserta didik menilai kekuatan dan kelemahan dirinya sendiri.
+<strong>C. Penilaian Antarteman</strong>
+Melibatkan peserta didik untuk menilai perilaku teman sekelasnya.
+<strong>D. Jurnal Catatan Guru</strong>
+Catatan berkelanjutan yang dibuat guru berdasarkan hasil observasi.
+            </div>
+          </div>
+      </div>
+
+      <div style="text-align:center; margin-top:40px;">
+        <button class="btn btn-main" onclick="nav(3)">Lanjut ke Evaluasi →</button>
+      </div>
+    </section>
+
+    <section id="page-3" style="display:none;">
+      <button class="btn" style="background:#eee; margin-bottom:20px;" onclick="nav(2)">← Kembali</button>
+      <h2 style="text-align:center; color:var(--primary);">Evaluasi Akhir</h2>
+      
+      <div class="eval-grid">
+        <div class="eval-card">
+          <div style="font-size:40px; margin-bottom:15px;">📝</div>
+          <h3>Quiz Evaluasi</h3>
+          <p>Uji pemahamanmu melalui Google Form.</p><br>
+          <a href="https://forms.gle/B4kyyUMDfDjeo3Bh7" target="_blank" class="btn btn-main" style="display:block; text-decoration:none;">Buka Quiz</a>
+        </div>
+        <div class="eval-card">
+          <div style="font-size:40px; margin-bottom:15px;">📊</div>
+          <h3>Materi PPT</h3>
+          <p>Lihat presentasi materi selengkapnya di Canva.</p><br>
+          <a href="https://www.canva.com/design/DAG5mABSnGI/RzgIUM36eiHTBBu-6WH6fA/edit?utm_content=DAG5mABSnGI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="btn" style="display:block; text-decoration:none; border:1px solid var(--primary); color:var(--primary);">Buka PPT</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function nav(n) {
+      document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+      document.getElementById('page-' + n).style.display = 'block';
+      
+      document.querySelectorAll('.dot').forEach((d, i) => {
+        d.classList.toggle('active', i + 1 === n);
+      });
+      window.scrollTo(0,0);
+    }
+
+    function toggle(i) {
+      const card = document.getElementById('c' + i);
+      const isActive = card.classList.contains('active');
+      document.querySelectorAll('.acc-card').forEach(c => c.classList.remove('active'));
+      if(!isActive) card.classList.add('active');
+    }
+  </script>
+</body>
+</html>
